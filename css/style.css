@@ -107,6 +107,29 @@ cite{font-size:.85rem;font-style:normal;color:var(--rose-dark)}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
 .reveal.visible{opacity:1;transform:none}
 
+/* bio /links page */
+.bio-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2.5rem 1rem;background:
+  radial-gradient(circle at 85% 15%,var(--blush) 0,transparent 55%),
+  radial-gradient(circle at 10% 90%,var(--blush) 0,transparent 45%),var(--nude)}
+.bio-wrap{width:min(460px,100%);text-align:center}
+.bio-avatar{width:116px;height:116px;margin:0 auto 1rem;object-fit:cover;object-position:50% 18%;border-radius:58% 42% 55% 45% / 50% 55% 45% 50%;border:5px solid #fff;box-shadow:0 12px 28px rgba(154,104,98,.25)}
+.bio-wrap h1{font-size:clamp(1.9rem,5vw,2.35rem);margin-bottom:.3rem}
+.bio-wrap .eyebrow{margin-bottom:.75rem}
+.bio-intro{font-size:.93rem;max-width:380px;margin:0 auto 1.6rem}
+.bio-links{display:flex;flex-direction:column;gap:.85rem;margin-bottom:1.8rem}
+.bio-link{display:flex;align-items:center;gap:.9rem;padding:1rem 1.35rem;border-radius:999px;background:rgba(255,255,255,.82);border:1px solid rgba(185,133,127,.28);color:var(--wine);font-weight:500;font-size:.94rem;text-align:left;transition:.25s;box-shadow:0 4px 14px rgba(154,104,98,.08)}
+.bio-link:hover{transform:translateY(-2px);background:#fff;border-color:var(--rose);box-shadow:0 10px 24px rgba(154,104,98,.18)}
+.bio-link-primary{background:var(--rose);border-color:var(--rose);color:#fff;box-shadow:0 8px 22px rgba(154,104,98,.28)}
+.bio-link-primary:hover{background:var(--rose-dark);border-color:var(--rose-dark);color:#fff}
+.bio-link-icon{flex:none;width:38px;height:38px;border-radius:50%;background:var(--blush);color:var(--rose-dark);display:grid;place-items:center}
+.bio-link-primary .bio-link-icon{background:rgba(255,255,255,.22);color:#fff}
+.bio-link-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bio-link-text{flex:1;line-height:1.3}
+.bio-link-text small{display:block;font-weight:300;font-size:.78rem;opacity:.85}
+.bio-arrow{flex:none;opacity:.55;font-size:1.1rem}
+.bio-footer img{height:84px;margin:.6rem auto .2rem}
+.bio-footer p{font-size:.8rem;opacity:.8}
+
 @media(max-width:860px){
   .menu-toggle{display:flex}
   .nav{position:fixed;top:0;right:-100%;height:100vh;width:min(300px,80%);background:var(--cream);flex-direction:column;justify-content:center;gap:1.6rem;transition:.4s;box-shadow:-10px 0 30px rgba(0,0,0,.1)}
