@@ -2,11 +2,11 @@
 // CONFIGURAÇÃO DE RASTREAMENTO (preencha os IDs quando criar as contas)
 // ============================================================================
 const TRACKING_CONFIG = {
-  gtmId: 'GTM-5PSZBVDC', // Google Tag Manager (já carregado no HTML)
-  ga4Id: '',             // Google Analytics 4 direto — ex.: 'G-XXXXXXXXXX'
-  googleAdsId: '',       // Google Ads — ex.: 'AW-XXXXXXXXXX'
-  googleAdsLabel: '',    // Conversão Google Ads — ex.: 'AW-XXXXXXXXXX/AbCdEfGhIjK'
-  metaPixelId: ''        // Pixel da Meta (Instagram/Facebook) — ex.: '123456789012345'
+  gtmId: 'GTM-5PSZBVDC',  // Google Tag Manager (já carregado no HTML)
+  ga4Id: 'G-E1DLQ8HL8R',  // Google Analytics 4 (já carregado no HTML)
+  googleAdsId: '',        // Google Ads — ex.: 'AW-XXXXXXXXXX'
+  googleAdsLabel: '',     // Conversão Google Ads — ex.: 'AW-XXXXXXXXXX/AbCdEfGhIjK'
+  metaPixelId: ''         // Pixel da Meta (Instagram/Facebook) — ex.: '123456789012345'
 };
 
 // Persiste UTMs da entrada (ex.: bio do Instagram ou TikTok) durante a sessão
@@ -32,20 +32,24 @@ function getStoredUtms() {
   return utms;
 }
 
-// Carrega Google Analytics 4 / Google Ads dinamicamente se configurado
+// Carrega Google Analytics 4 / Google Ads dinamicamente caso ainda não esteja no HTML
 (function initGoogleTag() {
+  const hasGtagScript = !!document.querySelector('script[src*="googletagmanager.com/gtag/js"]');
   const primaryId = TRACKING_CONFIG.ga4Id || TRACKING_CONFIG.googleAdsId;
   if (!primaryId) return;
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function () { window.dataLayer.push(arguments); };
-  window.gtag('js', new Date());
-  if (TRACKING_CONFIG.ga4Id) window.gtag('config', TRACKING_CONFIG.ga4Id);
-  if (TRACKING_CONFIG.googleAdsId) window.gtag('config', TRACKING_CONFIG.googleAdsId);
 
-  const s = document.createElement('script');
-  s.async = true;
-  s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(primaryId)}`;
-  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+
+  if (!hasGtagScript) {
+    window.gtag('js', new Date());
+    if (TRACKING_CONFIG.ga4Id) window.gtag('config', TRACKING_CONFIG.ga4Id);
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(primaryId)}`;
+    document.head.appendChild(s);
+  }
+  if (TRACKING_CONFIG.googleAdsId) window.gtag('config', TRACKING_CONFIG.googleAdsId);
 })();
 
 // Carrega Meta Pixel dinamicamente se configurado
